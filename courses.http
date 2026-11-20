@@ -1,0 +1,53 @@
+@host = http://localhost:5191
+
+### 1. GET alle cursussen (200 OK)
+GET {{host}}/courses
+Accept: application/json
+
+### 2. POST een geldige cursus (201 Created)
+POST {{host}}/courses
+Content-Type: application/json
+
+{
+  "name": "C# voor beginners",
+  "capacity": 15,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Beginner"
+}
+
+### 3. POST ongeldige cursus - lege naam, capaciteit 0, verkeerd niveau (400 Bad Request)
+POST {{host}}/courses
+Content-Type: application/json
+
+{
+  "name": "",
+  "capacity": 0,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Expert"
+}
+
+### 4. GET cursus op ID (200 OK)
+GET {{host}}/courses/1
+Accept: application/json
+
+### 5. GET onbestaande cursus (404 Not Found)
+GET {{host}}/courses/999
+Accept: application/json
+
+### 6. PUT cursus bijwerken (204 No Content)
+PUT {{host}}/courses/1
+Content-Type: application/json
+
+{
+  "name": "C# voor gevorderden",
+  "capacity": 20,
+  "startDate": "2026-12-15T09:00:00Z",
+  "level": "Advanced"
+}
+
+### 7. DELETE cursus (204 No Content)
+DELETE {{host}}/courses/1
+
+### 8. GET verwijderde cursus ter controle (404 Not Found)
+GET {{host}}/courses/1
+Accept: application/json

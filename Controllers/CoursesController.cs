@@ -1,0 +1,70 @@
+using Microsoft.AspNetCore.Mvc;
+using MijnCapstoneProject.Dtos;
+using MijnCapstoneProject.Services;
+
+namespace MijnCapstoneProject.Controllers;
+
+[ApiController]
+[Route("courses")]
+public class CoursesController : ControllerBase
+{
+    private readonly ICourseService _service;
+
+    public CoursesController(ICourseService service)
+    {
+        _service = service;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var courses = await _service.GetAllAsync();
+        return Ok(courses);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id)
+    {
+        var course = await _service.GetByIdAsync(id);
+        if (course is null)
+        {
+            return NotFound();
+        }
+        return Ok(course);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(CourseInputDto dto)
+    {
+        var created = await _service.CreateAsync(dto);
+        if (created is null)
+        {
+            return Problem(
+                title: "Unable to create course.",
+                statusCode: StatusCodes.Status400BadRequest);
+        }
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, CourseInputDto dto)
+    {
+        var success = await _service.UpdateAsync(id, dto);
+        if (!success)
+        {
+            return NotFound();
+        }
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var success = await _service.DeleteAsync(id);
+        if (!success)
+        {
+            return NotFound();
+        }
+        return NoContent();
+    }
+}
