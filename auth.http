@@ -1,0 +1,66 @@
+@host = http://localhost:5191
+
+### 1. Registreren (nieuwe gebruiker)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "sarwar",
+  "password": "geheim123"
+}
+
+### 2. Registreren met bestaande gebruikersnaam (409 Conflict)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "sarwar",
+  "password": "geheim123"
+}
+
+### 3. Inloggen met foutief wachtwoord (401 Unauthorized)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "sarwar",
+  "password": "verkeerd-wachtwoord"
+}
+
+### 4. Inloggen met correcte gegevens (geeft JWT-token terug)
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "sarwar",
+  "password": "geheim123"
+}
+
+### 5. Open endpoint: Cursussen bekijken zonder token (200 OK)
+GET {{host}}/courses
+Accept: application/json
+
+### 6. Beveiligd endpoint: Cursus toevoegen ZONDER token (401 Unauthorized)
+POST {{host}}/courses
+Content-Type: application/json
+
+{
+  "name": "Cloud & DevOps",
+  "capacity": 10,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Advanced"
+}
+
+### 7. Beveiligd endpoint: Cursus toevoegen MET Bearer token (201 Created)
+# Kopieer het token uit stap 4 en vervang JOUW_TOKEN_HIER (of gebruik {{login.response.body.token}} in REST Client)
+POST {{host}}/courses
+Content-Type: application/json
+Authorization: Bearer JOUW_TOKEN_HIER
+
+{
+  "name": "Cloud & DevOps",
+  "capacity": 10,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Advanced"
+}

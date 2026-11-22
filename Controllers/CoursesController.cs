@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MijnCapstoneProject.Dtos;
 using MijnCapstoneProject.Services;
@@ -33,6 +34,7 @@ public class CoursesController : ControllerBase
         return Ok(course);
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create(CourseInputDto dto)
     {
@@ -46,6 +48,7 @@ public class CoursesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
+    [Authorize]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, CourseInputDto dto)
     {
@@ -57,6 +60,7 @@ public class CoursesController : ControllerBase
         return NoContent();
     }
 
+    [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
