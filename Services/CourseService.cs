@@ -18,14 +18,20 @@ public class CourseService : ICourseService
         return courses.Select(c => c.ToDto()).ToList();
     }
 
-    public async Task<CourseDto?> GetByIdAsync(int id)
+    public async Task<CourseDetailDto?> GetByIdAsync(int id)
     {
         var course = await _repository.GetByIdAsync(id);
-        return course?.ToDto();
+        return course?.ToDetailDto();
     }
 
     public async Task<CourseDto?> CreateAsync(CourseInputDto dto)
     {
+        // Business rule from Les 5: prevent duplicate course names
+        if (await _repository.ExistsByNameAsync(dto.Name))
+        {
+            return null;
+        }
+
         var course = dto.ToEntity();
         await _repository.AddAsync(course);
         return course.ToDto();

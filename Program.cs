@@ -29,7 +29,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]
-                ?? throw new InvalidOperationException("Jwt:Key ontbreekt in appsettings.json")))
+                ?? throw new InvalidOperationException("Jwt:Key is missing in appsettings.json")))
         };
     });
 
@@ -37,6 +37,13 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    context.Database.Migrate();
+    DbInitializer.Seed(context);
+}
 
 app.UseExceptionHandler();
 

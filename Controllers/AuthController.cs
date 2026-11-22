@@ -22,7 +22,7 @@ public class AuthController : ControllerBase
         if (!success)
         {
             return Problem(
-                title: "Deze gebruikersnaam bestaat al.",
+                title: "Username already exists.",
                 statusCode: StatusCodes.Status409Conflict);
         }
         return Ok();

@@ -42,8 +42,8 @@ public class CoursesController : ControllerBase
         if (created is null)
         {
             return Problem(
-                title: "Unable to create course.",
-                statusCode: StatusCodes.Status400BadRequest);
+                title: "A course with this name already exists.",
+                statusCode: StatusCodes.Status409Conflict);
         }
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }

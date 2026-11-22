@@ -24,7 +24,14 @@ public static class CourseMappings
             Name = course.Name,
             Capacity = course.Capacity,
             StartDate = course.StartDate,
-            Level = course.Level
+            Level = course.Level,
+            Enrollments = course.Enrollments.Select(e => new EnrollmentDto
+            {
+                Id = e.Id,
+                CourseId = e.CourseId,
+                ParticipantName = e.ParticipantName,
+                EnrolledAt = e.EnrolledAt
+            }).ToList()
         };
     }
 

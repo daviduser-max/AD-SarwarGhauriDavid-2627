@@ -15,12 +15,16 @@ public class CourseRepository : ICourseRepository
 
     public async Task<List<Course>> GetAllAsync()
     {
-        return await _context.Courses.ToListAsync();
+        return await _context.Courses
+            .Include(c => c.Enrollments)
+            .ToListAsync();
     }
 
     public async Task<Course?> GetByIdAsync(int id)
     {
-        return await _context.Courses.FirstOrDefaultAsync(c => c.Id == id);
+        return await _context.Courses
+            .Include(c => c.Enrollments)
+            .FirstOrDefaultAsync(c => c.Id == id);
     }
 
     public async Task AddAsync(Course course)
