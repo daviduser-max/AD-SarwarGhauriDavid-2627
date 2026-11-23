@@ -54,4 +54,28 @@ public class CourseRepository : ICourseRepository
     {
         return await _context.Courses.AnyAsync(c => c.Id == id);
     }
+
+    public async Task<List<Enrollment>> GetEnrollmentsAsync(int courseId)
+    {
+        return await _context.Enrollments
+            .Where(e => e.CourseId == courseId)
+            .ToListAsync();
+    }
+
+    public async Task<Enrollment?> GetEnrollmentByIdAsync(int id)
+    {
+        return await _context.Enrollments.FirstOrDefaultAsync(e => e.Id == id);
+    }
+
+    public async Task AddEnrollmentAsync(Enrollment enrollment)
+    {
+        _context.Enrollments.Add(enrollment);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task DeleteEnrollmentAsync(Enrollment enrollment)
+    {
+        _context.Enrollments.Remove(enrollment);
+        await _context.SaveChangesAsync();
+    }
 }

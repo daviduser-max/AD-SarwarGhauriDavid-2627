@@ -11,4 +11,8 @@ public interface ICourseRepository
     Task DeleteAsync(Course course);
     Task<bool> ExistsByNameAsync(string name);
     Task<bool> ExistsAsync(int id);
+    Task<List<Enrollment>> GetEnrollmentsAsync(int courseId);
+    Task<Enrollment?> GetEnrollmentByIdAsync(int id);
+    Task AddEnrollmentAsync(Enrollment enrollment);
+    Task DeleteEnrollmentAsync(Enrollment enrollment);
 }

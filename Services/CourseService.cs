@@ -65,4 +65,51 @@ public class CourseService : ICourseService
         await _repository.DeleteAsync(course);
         return true;
     }
+
+    public async Task<List<EnrollmentDto>?> GetEnrollmentsAsync(int courseId)
+    {
+        if (!await _repository.ExistsAsync(courseId))
+        {
+            return null;
+        }
+
+        var enrollments = await _repository.GetEnrollmentsAsync(courseId);
+        return enrollments.Select(e => e.ToDto()).ToList();
+    }
+
+    public async Task<EnrollmentResult> AddEnrollmentAsync(int courseId, EnrollmentInputDto dto)
+    {
+        var course = await _repository.GetByIdAsync(courseId);
+        if (course is null)
+        {
+            return EnrollmentResult.CourseNotFound();
+        }
+
+        // Business rule from Les 5 & Capstone: prevent enrollment on full course
+        if (course.Enrollments.Count >= course.Capacity)
+        {
+            return EnrollmentResult.Full();
+        }
+
+        var enrollment = dto.ToEntity(courseId);
+        await _repository.AddEnrollmentAsync(enrollment);
+        return EnrollmentResult.Ok(enrollment.ToDto());
+    }
+
+    public async Task<bool> DeleteEnrollmentAsync(int courseId, int id)
+    {
+        if (!await _repository.ExistsAsync(courseId))
+        {
+            return false;
+        }
+
+        var enrollment = await _repository.GetEnrollmentByIdAsync(id);
+        if (enrollment is null || enrollment.CourseId != courseId)
+        {
+            return false;
+        }
+
+        await _repository.DeleteEnrollmentAsync(enrollment);
+        return true;
+    }
 }

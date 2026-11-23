@@ -1,0 +1,52 @@
+@host = http://localhost:5191
+
+### 1. Inloggen om JWT-token te verkrijgen
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123!"
+}
+
+### Bewaar token uit login response:
+@token = {{login.response.body.token}}
+
+### 2. Inschrijvingen bekijken van cursus 1 (Publiek, 200 OK)
+GET {{host}}/courses/1/enrollments
+Accept: application/json
+
+### 3. Inschrijvingen bekijken van onbestaande cursus (404 Not Found)
+GET {{host}}/courses/999/enrollments
+Accept: application/json
+
+### 4. Inschrijving toevoegen ZONDER token (401 Unauthorized)
+POST {{host}}/courses/1/enrollments
+Content-Type: application/json
+
+{
+  "participantName": "Bart De Wever"
+}
+
+### 5. Inschrijving toevoegen MET Bearer token op cursus met vrije plaatsen (201 Created)
+POST {{host}}/courses/1/enrollments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "participantName": "Sofie Vandenberghe"
+}
+
+### 6. Inschrijving toevoegen op VOLLE cursus 4 ("Databanken in de praktijk", capaciteit 2) -> 409 Conflict!
+POST {{host}}/courses/4/enrollments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "participantName": "Nieuwe Deelnemer"
+}
+
+### 7. Inschrijving verwijderen MET Bearer token (204 No Content)
+DELETE {{host}}/courses/1/enrollments/1
+Authorization: Bearer {{token}}

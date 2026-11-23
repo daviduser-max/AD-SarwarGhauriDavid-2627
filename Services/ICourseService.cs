@@ -9,4 +9,7 @@ public interface ICourseService
     Task<CourseDto?> CreateAsync(CourseInputDto dto);
     Task<bool> UpdateAsync(int id, CourseInputDto dto);
     Task<bool> DeleteAsync(int id);
+    Task<List<EnrollmentDto>?> GetEnrollmentsAsync(int courseId);
+    Task<EnrollmentResult> AddEnrollmentAsync(int courseId, EnrollmentInputDto dto);
+    Task<bool> DeleteEnrollmentAsync(int courseId, int id);
 }
