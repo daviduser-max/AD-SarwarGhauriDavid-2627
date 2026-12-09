@@ -27,3 +27,19 @@ Gebruik de `.http`-testbestanden in Visual Studio of VS Code REST Client:
 - `courses.http`: Testen van alle cursus CRUD acties.
 - `auth.http`: Testen van registratie, login en JWT-authenticatie.
 - `enrollments.http`: Testen van inschrijvingen en de businessregel voor volle cursussen (409 Conflict).
+
+## Front-end (React + Vite + Tailwind — Les 7)
+De front-end staat in de map `frontend/` en is opgezet volgens Les 7 (componenten en props met Tailwind CSS):
+- `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
+- `src/CourseList.jsx`: Toont de lijst met cursussen via `CourseCard`-componenten.
+- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props.
+- `src/Footer.jsx`: Toont de voettekst van de applicatie.
+- `src/App.jsx`: Stelt `Header`, `CourseList` en `Footer` samen tot het startscherm.
+
+### Front-end lokaal starten
+```bash
+cd frontend
+npm install
+npm run dev
+```
+De applicatie draait daarna standaard op `http://localhost:5173`.
