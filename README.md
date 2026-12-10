@@ -33,8 +33,10 @@ De front-end staat in de map `frontend/` en is opgezet volgens Les 7 (componente
 - `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
 - `src/CourseList.jsx`: Toont de lijst met cursussen via `CourseCard`-componenten.
 - `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props.
+- `src/EnrollmentList.jsx`: Toont de lijst met inschrijvingen via `EnrollmentCard`-componenten.
+- `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, `courseName`, `enrolledAt`) via props.
 - `src/Footer.jsx`: Toont de voettekst van de applicatie.
-- `src/App.jsx`: Stelt `Header`, `CourseList` en `Footer` samen tot het startscherm.
+- `src/App.jsx`: Stelt `Header`, `CourseList`, `EnrollmentList` en `Footer` samen tot het startscherm.
 
 ### Front-end lokaal starten
 ```bash
