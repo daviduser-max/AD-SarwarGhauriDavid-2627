@@ -32,7 +32,8 @@ Gebruik de `.http`-testbestanden in Visual Studio of VS Code REST Client:
 De front-end staat in de map `frontend/` en is opgezet volgens Les 7 (componenten en props met Tailwind CSS):
 - `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
 - `src/CourseList.jsx`: Toont de lijst met cursussen via `CourseCard`-componenten.
-- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props.
+- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props en gebruikt `LevelBadge`.
+- `src/LevelBadge.jsx`: Toont het niveau-label van een cursus (`level`) als apart herbruikbaar component.
 - `src/EnrollmentList.jsx`: Toont de lijst met inschrijvingen via `EnrollmentCard`-componenten.
 - `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, `courseName`, `enrolledAt`) via props.
 - `src/Footer.jsx`: Toont de voettekst van de applicatie.
