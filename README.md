@@ -28,16 +28,17 @@ Gebruik de `.http`-testbestanden in Visual Studio of VS Code REST Client:
 - `auth.http`: Testen van registratie, login en JWT-authenticatie.
 - `enrollments.http`: Testen van inschrijvingen en de businessregel voor volle cursussen (409 Conflict).
 
-## Front-end (React + Vite + Tailwind — Les 7)
-De front-end staat in de map `frontend/` en is opgezet volgens Les 7 (componenten en props met Tailwind CSS):
+## Front-end (React + Vite + Tailwind — Les 7 & Les 8 deel 1)
+De front-end staat in de map `frontend/` en is opgebouwd volgens Les 7 en Les 8 deel 1 (componenten, props, `.map()` met `key`, `useState`, conditional rendering en afgeleide data):
 - `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
-- `src/CourseList.jsx`: Toont de lijst met cursussen via `CourseCard`-componenten.
-- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props en gebruikt `LevelBadge`.
-- `src/LevelBadge.jsx`: Toont het niveau-label van een cursus (`level`) als apart herbruikbaar component.
-- `src/EnrollmentList.jsx`: Toont de lijst met inschrijvingen via `EnrollmentCard`-componenten.
+- `src/LevelFilter.jsx`: Toont filterknoppen per cursusniveau (`Beginner`, `Intermediate`, `Advanced`) en `"Alle"`.
+- `src/CourseList.jsx`: Rendert een array van cursussen met `.map()` en unieke `key={course.id}` (en toont een melding bij een lege lijst).
+- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props, gebruikt `LevelBadge`, en bevat `useState` om een cursus als bewaard te markeren.
+- `src/LevelBadge.jsx`: Toont het niveau-label van een cursus (`level`) met kleurcodering.
+- `src/EnrollmentList.jsx`: Rendert een array van inschrijvingen met `.map()` en unieke `key={enrollment.id}`.
 - `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, `courseName`, `enrolledAt`) via props.
 - `src/Footer.jsx`: Toont de voettekst van de applicatie.
-- `src/App.jsx`: Stelt `Header`, `CourseList`, `EnrollmentList` en `Footer` samen tot het startscherm.
+- `src/App.jsx`: Bewaart het gekozen niveau in state (`selectedLevel`), berekent `visibleCourses` als afgeleide data en stelt het overzicht samen.
 
 ### Front-end lokaal starten
 ```bash
