@@ -1,74 +1,70 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getCourses, getEnrollments } from "./api";
 import Header from "./Header";
 import LevelFilter from "./LevelFilter";
 import CourseList from "./CourseList";
 import EnrollmentList from "./EnrollmentList";
 import Footer from "./Footer";
 
-const courses = [
-  {
-    id: 1,
-    name: "C# voor beginners",
-    level: "Beginner",
-    startDate: "2026-12-16",
-    capacity: 15,
-  },
-  {
-    id: 2,
-    name: "Webdevelopment met React",
-    level: "Intermediate",
-    startDate: "2026-12-23",
-    capacity: 12,
-  },
-  {
-    id: 3,
-    name: "Cloud & DevOps",
-    level: "Advanced",
-    startDate: "2026-12-30",
-    capacity: 10,
-  },
-  {
-    id: 4,
-    name: "Databanken in de praktijk",
-    level: "Beginner",
-    startDate: "2027-01-06",
-    capacity: 2,
-  },
-];
-
-const enrollments = [
-  {
-    id: 1,
-    participantName: "Anke Peeters",
-    courseName: "C# voor beginners",
-    enrolledAt: "2026-12-09",
-  },
-  {
-    id: 2,
-    participantName: "Youssef El Amrani",
-    courseName: "C# voor beginners",
-    enrolledAt: "2026-12-09",
-  },
-  {
-    id: 3,
-    participantName: "Marie Claes",
-    courseName: "Databanken in de praktijk",
-    enrolledAt: "2026-12-09",
-  },
-  {
-    id: 4,
-    participantName: "Tom Willems",
-    courseName: "Databanken in de praktijk",
-    enrolledAt: "2026-12-09",
-  },
-];
-
 function App() {
+  const [courses, setCourses] = useState([]);
+  const [enrollments, setEnrollments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [selectedLevel, setSelectedLevel] = useState(null);
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const coursesData = await getCourses();
+        const allEnrollments = [];
+        for (const course of coursesData) {
+          const courseEnrollments = await getEnrollments(course.id);
+          if (courseEnrollments) {
+            for (const enrollment of courseEnrollments) {
+              allEnrollments.push({ ...enrollment, courseName: course.name });
+            }
+          }
+        }
+        setCourses(coursesData);
+        setEnrollments(allEnrollments);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   const visibleCourses = selectedLevel
     ? courses.filter((course) => course.level === selectedLevel)
     : courses;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col">
+        <Header />
+        <main className="max-w-4xl w-full mx-auto p-6 flex-1">
+          <p className="text-gray-600">Bezig met laden...</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col">
+        <Header />
+        <main className="max-w-4xl w-full mx-auto p-6 flex-1">
+          <p className="text-red-600">Er ging iets mis: {error}</p>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">

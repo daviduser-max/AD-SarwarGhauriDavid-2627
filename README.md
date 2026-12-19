@@ -28,8 +28,9 @@ Gebruik de `.http`-testbestanden in Visual Studio of VS Code REST Client:
 - `auth.http`: Testen van registratie, login en JWT-authenticatie.
 - `enrollments.http`: Testen van inschrijvingen en de businessregel voor volle cursussen (409 Conflict).
 
-## Front-end (React + Vite + Tailwind — Les 7 & Les 8 deel 1)
-De front-end staat in de map `frontend/` en is opgebouwd volgens Les 7 en Les 8 deel 1 (componenten, props, `.map()` met `key`, `useState`, conditional rendering en afgeleide data):
+## Front-end (React + Vite + Tailwind — Les 7 & Les 8 deel 1-2)
+De front-end staat in de map `frontend/` en haalt zijn data op uit de Web API (met CORS geconfigureerd in `Program.cs` voor `http://localhost:5173`):
+- `src/api.js`: Gecentraliseerde `fetch`-calls naar `http://localhost:5191` (`getCourses`, `getEnrollments`) met `response.ok`-controle.
 - `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
 - `src/LevelFilter.jsx`: Toont filterknoppen per cursusniveau (`Beginner`, `Intermediate`, `Advanced`) en `"Alle"`.
 - `src/CourseList.jsx`: Rendert een array van cursussen met `.map()` en unieke `key={course.id}` (en toont een melding bij een lege lijst).
@@ -38,12 +39,19 @@ De front-end staat in de map `frontend/` en is opgebouwd volgens Les 7 en Les 8 
 - `src/EnrollmentList.jsx`: Rendert een array van inschrijvingen met `.map()` en unieke `key={enrollment.id}`.
 - `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, `courseName`, `enrolledAt`) via props.
 - `src/Footer.jsx`: Toont de voettekst van de applicatie.
-- `src/App.jsx`: Bewaart het gekozen niveau in state (`selectedLevel`), berekent `visibleCourses` als afgeleide data en stelt het overzicht samen.
+- `src/App.jsx`: Haalt cursussen en inschrijvingen op via `useEffect` (`[]`), toont laad-, fout-, lege- en data-toestand, bewaart `selectedLevel` in state en berekent `visibleCourses` als afgeleide data.
 
-### Front-end lokaal starten
+### Applicatie lokaal starten
+1. Start de back-end in de hoofdmap:
+```bash
+dotnet run --launch-profile http
+```
+De API draait op `http://localhost:5191`.
+
+2. Start de front-end in `frontend/`:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-De applicatie draait daarna standaard op `http://localhost:5173`.
+De applicatie draait daarna op `http://localhost:5173`.

@@ -14,7 +14,7 @@ function CourseCard({ name, level, startDate, capacity }) {
         <h2 className="text-lg font-bold text-gray-900">{name}</h2>
         <LevelBadge level={level} />
       </div>
-      <p className="text-sm text-gray-600">Startdatum: {startDate}</p>
+      <p className="text-sm text-gray-600">Startdatum: {startDate.slice(0, 10)}</p>
       <p className="text-sm text-gray-600">Capaciteit: {capacity} plaatsen</p>
       {saved && (
         <span className="inline-block mt-2 text-xs font-semibold px-2 py-0.5 rounded bg-blue-600 text-white">
