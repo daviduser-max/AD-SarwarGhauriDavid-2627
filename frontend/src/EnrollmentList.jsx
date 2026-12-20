@@ -11,6 +11,7 @@ function EnrollmentList({ enrollments }) {
         <EnrollmentCard
           key={enrollment.id}
           participantName={enrollment.participantName}
+          courseId={enrollment.courseId}
           courseName={enrollment.courseName}
           enrolledAt={enrollment.enrolledAt}
         />

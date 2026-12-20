@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import LevelBadge from "./LevelBadge";
 
-function CourseCard({ name, level, startDate, capacity }) {
+function CourseCard({ id, name, level, startDate, capacity }) {
   const [saved, setSaved] = useState(false);
 
   return (
@@ -11,7 +12,11 @@ function CourseCard({ name, level, startDate, capacity }) {
       }`}
     >
       <div className="flex items-center justify-between gap-2 mb-2">
-        <h2 className="text-lg font-bold text-gray-900">{name}</h2>
+        <h2 className="text-lg font-bold text-gray-900">
+          <Link to={`/courses/${id}`} className="hover:underline">
+            {name}
+          </Link>
+        </h2>
         <LevelBadge level={level} />
       </div>
       <p className="text-sm text-gray-600">Startdatum: {startDate.slice(0, 10)}</p>
@@ -21,12 +26,20 @@ function CourseCard({ name, level, startDate, capacity }) {
           Bewaard
         </span>
       )}
-      <button
-        onClick={() => setSaved(!saved)}
-        className="block mt-3 text-sm text-blue-600 hover:underline"
-      >
-        {saved ? "Verwijder uit bewaard" : "Bewaar cursus"}
-      </button>
+      <div className="flex items-center gap-4 mt-3">
+        <button
+          onClick={() => setSaved(!saved)}
+          className="text-sm text-blue-600 hover:underline"
+        >
+          {saved ? "Verwijder uit bewaard" : "Bewaar cursus"}
+        </button>
+        <Link
+          to={`/courses/${id}`}
+          className="text-sm text-blue-600 hover:underline"
+        >
+          Bekijk details →
+        </Link>
+      </div>
     </div>
   );
 }

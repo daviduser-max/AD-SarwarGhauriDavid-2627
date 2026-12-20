@@ -10,6 +10,7 @@ function CourseList({ courses }) {
       {courses.map((course) => (
         <CourseCard
           key={course.id}
+          id={course.id}
           name={course.name}
           level={course.level}
           startDate={course.startDate}

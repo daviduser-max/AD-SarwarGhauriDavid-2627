@@ -28,18 +28,21 @@ Gebruik de `.http`-testbestanden in Visual Studio of VS Code REST Client:
 - `auth.http`: Testen van registratie, login en JWT-authenticatie.
 - `enrollments.http`: Testen van inschrijvingen en de businessregel voor volle cursussen (409 Conflict).
 
-## Front-end (React + Vite + Tailwind — Les 7 & Les 8 deel 1-2)
+## Front-end (React + Vite + Tailwind — Les 7 & Les 8)
 De front-end staat in de map `frontend/` en haalt zijn data op uit de Web API (met CORS geconfigureerd in `Program.cs` voor `http://localhost:5173`):
-- `src/api.js`: Gecentraliseerde `fetch`-calls naar `http://localhost:5191` (`getCourses`, `getEnrollments`) met `response.ok`-controle.
-- `src/Header.jsx`: Toont de titel en ondertitel van de applicatie.
+- `src/api.js`: Gecentraliseerde `fetch`-calls naar `http://localhost:5191` (`getCourses`, `getCourse`, `getEnrollments`) met `response.ok`-controle.
+- `src/main.jsx` & `src/App.jsx`: Routing via `react-router` (`BrowserRouter`, `Routes`, `Route`) met `/` (`CourseListPage`), `/courses/:id` (`CourseDetailPage`), `/enrollments` (`EnrollmentsPage`) en `*` (`NotFoundPage`).
+- `src/Header.jsx` & `src/Footer.jsx`: Navigatiebalk met `Link`-componenten en voettekst.
+- `src/CourseListPage.jsx`: Haalt cursussen op via `useEffect` (`[]`), toont laad-, fout-, lege- en data-toestand, bewaart `selectedLevel` in state en berekent `visibleCourses` als afgeleide data.
+- `src/CourseDetailPage.jsx`: Haalt één cursus met inschrijvingen op via `useParams` en `useEffect` (`[id]`), toont vrije plaatsen / volzet-status en navigeert terug via `useNavigate`.
+- `src/EnrollmentsPage.jsx`: Haalt de inschrijvingen van alle cursussen op en toont ze in `EnrollmentList`.
 - `src/LevelFilter.jsx`: Toont filterknoppen per cursusniveau (`Beginner`, `Intermediate`, `Advanced`) en `"Alle"`.
 - `src/CourseList.jsx`: Rendert een array van cursussen met `.map()` en unieke `key={course.id}` (en toont een melding bij een lege lijst).
-- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props, gebruikt `LevelBadge`, en bevat `useState` om een cursus als bewaard te markeren.
+- `src/CourseCard.jsx`: Toont één cursus (`name`, `level`, `startDate`, `capacity`) via props met link naar `/courses/:id`, gebruikt `LevelBadge`, en bevat `useState` om een cursus als bewaard te markeren.
 - `src/LevelBadge.jsx`: Toont het niveau-label van een cursus (`level`) met kleurcodering.
 - `src/EnrollmentList.jsx`: Rendert een array van inschrijvingen met `.map()` en unieke `key={enrollment.id}`.
-- `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, `courseName`, `enrolledAt`) via props.
-- `src/Footer.jsx`: Toont de voettekst van de applicatie.
-- `src/App.jsx`: Haalt cursussen en inschrijvingen op via `useEffect` (`[]`), toont laad-, fout-, lege- en data-toestand, bewaart `selectedLevel` in state en berekent `visibleCourses` als afgeleide data.
+- `src/EnrollmentCard.jsx`: Toont één inschrijving (`participantName`, link naar cursus, `enrolledAt`) via props.
+- `src/NotFoundPage.jsx`: Netjes 404-scherm met link terug naar het overzicht.
 
 ### Applicatie lokaal starten
 1. Start de back-end in de hoofdmap:
