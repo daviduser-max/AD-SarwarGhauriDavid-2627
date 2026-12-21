@@ -29,3 +29,33 @@ export async function getEnrollments(courseId) {
   }
   return response.json();
 }
+
+export async function registerUser(username, password) {
+  const response = await fetch(`${API_URL}/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (response.status === 409) {
+    throw new Error("Deze gebruikersnaam bestaat al.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+}
+
+export async function loginUser(username, password) {
+  const response = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (response.status === 401) {
+    throw new Error("Ongeldige gebruikersnaam of wachtwoord.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+  const data = await response.json();
+  return data.token;
+}
