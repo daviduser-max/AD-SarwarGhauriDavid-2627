@@ -4,8 +4,10 @@ import Footer from "./Footer";
 import CourseListPage from "./CourseListPage";
 import CourseDetailPage from "./CourseDetailPage";
 import EnrollmentsPage from "./EnrollmentsPage";
+import NewEnrollmentPage from "./NewEnrollmentPage";
 import LoginPage from "./LoginPage";
 import RegisterPage from "./RegisterPage";
+import ProtectedRoute from "./ProtectedRoute";
 import NotFoundPage from "./NotFoundPage";
 
 function App() {
@@ -17,6 +19,14 @@ function App() {
           <Route path="/" element={<CourseListPage />} />
           <Route path="/courses/:id" element={<CourseDetailPage />} />
           <Route path="/enrollments" element={<EnrollmentsPage />} />
+          <Route
+            path="/enrollments/new"
+            element={
+              <ProtectedRoute>
+                <NewEnrollmentPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="*" element={<NotFoundPage />} />
