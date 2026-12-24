@@ -59,3 +59,27 @@ export async function loginUser(username, password) {
   const data = await response.json();
   return data.token;
 }
+
+export async function addEnrollment(courseId, participantName, token) {
+  const response = await fetch(`${API_URL}/courses/${courseId}/enrollments`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ participantName }),
+  });
+  if (response.status === 401) {
+    throw new Error("Je bent niet meer ingelogd. Log opnieuw in.");
+  }
+  if (response.status === 404) {
+    throw new Error("Deze cursus bestaat niet.");
+  }
+  if (response.status === 409) {
+    throw new Error("Deze cursus is volzet.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+  return response.json();
+}
