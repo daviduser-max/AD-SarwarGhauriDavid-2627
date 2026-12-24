@@ -1,4 +1,4 @@
-const levels = ["Beginner", "Intermediate", "Advanced"];
+import { levels } from "./levels";
 
 function LevelFilter({ selectedLevel, onSelectLevel }) {
   function buttonClass(level) {

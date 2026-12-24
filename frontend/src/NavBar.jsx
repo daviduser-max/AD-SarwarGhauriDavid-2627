@@ -13,9 +13,14 @@ function NavBar() {
         Inschrijvingen
       </Link>
       {isLoggedIn && (
-        <Link to="/enrollments/new" className="hover:underline">
-          Nieuwe inschrijving
-        </Link>
+        <>
+          <Link to="/courses/new" className="hover:underline">
+            Cursus toevoegen
+          </Link>
+          <Link to="/enrollments/new" className="hover:underline">
+            Nieuwe inschrijving
+          </Link>
+        </>
       )}
 
       <div className="ml-auto flex items-center gap-4">

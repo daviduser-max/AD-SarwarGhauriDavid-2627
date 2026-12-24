@@ -5,6 +5,7 @@ import CourseListPage from "./CourseListPage";
 import CourseDetailPage from "./CourseDetailPage";
 import EnrollmentsPage from "./EnrollmentsPage";
 import NewEnrollmentPage from "./NewEnrollmentPage";
+import AddCoursePage from "./AddCoursePage";
 import LoginPage from "./LoginPage";
 import RegisterPage from "./RegisterPage";
 import ProtectedRoute from "./ProtectedRoute";
@@ -19,6 +20,14 @@ function App() {
           <Route path="/" element={<CourseListPage />} />
           <Route path="/courses/:id" element={<CourseDetailPage />} />
           <Route path="/enrollments" element={<EnrollmentsPage />} />
+          <Route
+            path="/courses/new"
+            element={
+              <ProtectedRoute>
+                <AddCoursePage />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/enrollments/new"
             element={
