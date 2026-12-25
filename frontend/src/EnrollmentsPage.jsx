@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
-import { getCourses, getEnrollments } from "./api";
+import { getCourses, getEnrollments, deleteEnrollment } from "./api";
+import { useAuth } from "./AuthContext";
 import EnrollmentList from "./EnrollmentList";
 
 function EnrollmentsPage() {
+  const { token } = useAuth();
   const [enrollments, setEnrollments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [actionError, setActionError] = useState(null);
 
   useEffect(() => {
     async function loadEnrollments() {
@@ -31,6 +34,16 @@ function EnrollmentsPage() {
     loadEnrollments();
   }, []);
 
+  async function handleRemoveEnrollment(enrollmentId, courseId) {
+    setActionError(null);
+    try {
+      await deleteEnrollment(courseId, enrollmentId, token);
+      setEnrollments(enrollments.filter((e) => e.id !== enrollmentId));
+    } catch (err) {
+      setActionError(err.message);
+    }
+  }
+
   if (loading) return <p className="text-gray-600">Bezig met laden...</p>;
   if (error) return <p className="text-red-600">Er ging iets mis: {error}</p>;
 
@@ -46,7 +59,12 @@ function EnrollmentsPage() {
         </p>
       </div>
 
-      <EnrollmentList enrollments={enrollments} />
+      {actionError && <p className="text-red-600">{actionError}</p>}
+
+      <EnrollmentList
+        enrollments={enrollments}
+        onRemove={handleRemoveEnrollment}
+      />
     </section>
   );
 }

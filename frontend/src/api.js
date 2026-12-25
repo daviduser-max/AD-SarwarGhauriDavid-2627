@@ -104,3 +104,22 @@ export async function createCourse(course, token) {
   }
   return response.json();
 }
+
+export async function deleteEnrollment(courseId, enrollmentId, token) {
+  const response = await fetch(
+    `${API_URL}/courses/${courseId}/enrollments/${enrollmentId}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+  if (response.status === 401) {
+    throw new Error("Je bent niet meer ingelogd. Log opnieuw in.");
+  }
+  if (response.status === 404) {
+    throw new Error("Deze inschrijving bestaat niet meer.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+}

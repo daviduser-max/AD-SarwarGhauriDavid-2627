@@ -1,20 +1,24 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getCourse } from "./api";
+import { getCourse, deleteEnrollment } from "./api";
+import { useAuth } from "./AuthContext";
 import LevelBadge from "./LevelBadge";
 import EnrollmentList from "./EnrollmentList";
 
 function CourseDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { token } = useAuth();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [actionError, setActionError] = useState(null);
 
   useEffect(() => {
     async function loadCourse() {
       setLoading(true);
       setError(null);
+      setActionError(null);
       try {
         const data = await getCourse(id);
         setCourse(data);
@@ -27,6 +31,19 @@ function CourseDetailPage() {
 
     loadCourse();
   }, [id]);
+
+  async function handleRemoveEnrollment(enrollmentId) {
+    setActionError(null);
+    try {
+      await deleteEnrollment(course.id, enrollmentId, token);
+      setCourse({
+        ...course,
+        enrollments: course.enrollments.filter((e) => e.id !== enrollmentId),
+      });
+    } catch (err) {
+      setActionError(err.message);
+    }
+  }
 
   if (loading) return <p className="text-gray-600">Bezig met laden...</p>;
   if (error) return <p className="text-red-600">Er ging iets mis: {error}</p>;
@@ -75,7 +92,11 @@ function CourseDetailPage() {
         <h3 className="text-xl font-semibold text-gray-800">
           Ingeschreven deelnemers
         </h3>
-        <EnrollmentList enrollments={course.enrollments} />
+        {actionError && <p className="text-red-600">{actionError}</p>}
+        <EnrollmentList
+          enrollments={course.enrollments}
+          onRemove={handleRemoveEnrollment}
+        />
       </section>
 
       <button
