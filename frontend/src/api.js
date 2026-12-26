@@ -123,3 +123,19 @@ export async function deleteEnrollment(courseId, enrollmentId, token) {
     throw new Error(`Serverfout: ${response.status}`);
   }
 }
+
+export async function deleteCourse(id, token) {
+  const response = await fetch(`${API_URL}/courses/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (response.status === 401) {
+    throw new Error("Je bent niet meer ingelogd. Log opnieuw in.");
+  }
+  if (response.status === 404) {
+    throw new Error("Deze cursus bestaat niet meer.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+}

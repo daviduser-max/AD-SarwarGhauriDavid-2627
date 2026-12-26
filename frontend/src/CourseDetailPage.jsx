@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getCourse, deleteEnrollment } from "./api";
+import { getCourse, deleteCourse, deleteEnrollment } from "./api";
 import { useAuth } from "./AuthContext";
 import LevelBadge from "./LevelBadge";
 import EnrollmentList from "./EnrollmentList";
@@ -8,11 +8,12 @@ import EnrollmentList from "./EnrollmentList";
 function CourseDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { token } = useAuth();
+  const { token, isLoggedIn } = useAuth();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [actionError, setActionError] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     async function loadCourse() {
@@ -31,6 +32,18 @@ function CourseDetailPage() {
 
     loadCourse();
   }, [id]);
+
+  async function handleDeleteCourse() {
+    setActionError(null);
+    setDeleting(true);
+    try {
+      await deleteCourse(course.id, token);
+      navigate("/");
+    } catch (err) {
+      setActionError(err.message);
+      setDeleting(false);
+    }
+  }
 
   async function handleRemoveEnrollment(enrollmentId) {
     setActionError(null);
@@ -86,6 +99,15 @@ function CourseDetailPage() {
           Capaciteit: {enrolledCount} / {course.capacity} ingeschreven (
           {availableSpots} vrije plaatsen)
         </p>
+        {isLoggedIn && (
+          <button
+            onClick={handleDeleteCourse}
+            disabled={deleting}
+            className="mt-2 bg-red-600 text-white text-sm px-3 py-1.5 rounded disabled:opacity-50"
+          >
+            {deleting ? "Bezig met verwijderen..." : "Cursus verwijderen"}
+          </button>
+        )}
       </div>
 
       <section className="space-y-3">
