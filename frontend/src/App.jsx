@@ -6,6 +6,7 @@ import CourseDetailPage from "./CourseDetailPage";
 import EnrollmentsPage from "./EnrollmentsPage";
 import NewEnrollmentPage from "./NewEnrollmentPage";
 import AddCoursePage from "./AddCoursePage";
+import EditCoursePage from "./EditCoursePage";
 import LoginPage from "./LoginPage";
 import RegisterPage from "./RegisterPage";
 import ProtectedRoute from "./ProtectedRoute";
@@ -18,6 +19,14 @@ function App() {
       <main className="max-w-4xl w-full mx-auto p-6 flex-1">
         <Routes>
           <Route path="/" element={<CourseListPage />} />
+          <Route
+            path="/courses/:id/edit"
+            element={
+              <ProtectedRoute>
+                <EditCoursePage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/courses/:id" element={<CourseDetailPage />} />
           <Route path="/enrollments" element={<EnrollmentsPage />} />
           <Route

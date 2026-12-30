@@ -139,3 +139,23 @@ export async function deleteCourse(id, token) {
     throw new Error(`Serverfout: ${response.status}`);
   }
 }
+
+export async function updateCourse(id, course, token) {
+  const response = await fetch(`${API_URL}/courses/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(course),
+  });
+  if (response.status === 401) {
+    throw new Error("Je bent niet meer ingelogd. Log opnieuw in.");
+  }
+  if (response.status === 404) {
+    throw new Error("Deze cursus bestaat niet meer.");
+  }
+  if (!response.ok) {
+    throw new Error(`Serverfout: ${response.status}`);
+  }
+}

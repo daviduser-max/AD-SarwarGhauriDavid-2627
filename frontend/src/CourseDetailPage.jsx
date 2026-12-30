@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { getCourse, deleteCourse, deleteEnrollment } from "./api";
 import { useAuth } from "./AuthContext";
 import LevelBadge from "./LevelBadge";
@@ -100,13 +100,21 @@ function CourseDetailPage() {
           {availableSpots} vrije plaatsen)
         </p>
         {isLoggedIn && (
-          <button
-            onClick={handleDeleteCourse}
-            disabled={deleting}
-            className="mt-2 bg-red-600 text-white text-sm px-3 py-1.5 rounded disabled:opacity-50"
-          >
-            {deleting ? "Bezig met verwijderen..." : "Cursus verwijderen"}
-          </button>
+          <div className="flex items-center gap-3 pt-2">
+            <Link
+              to={`/courses/${course.id}/edit`}
+              className="bg-blue-600 text-white text-sm px-3 py-1.5 rounded"
+            >
+              Cursus bewerken
+            </Link>
+            <button
+              onClick={handleDeleteCourse}
+              disabled={deleting}
+              className="bg-red-600 text-white text-sm px-3 py-1.5 rounded disabled:opacity-50"
+            >
+              {deleting ? "Bezig met verwijderen..." : "Cursus verwijderen"}
+            </button>
+          </div>
         )}
       </div>
 
