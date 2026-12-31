@@ -44,22 +44,37 @@ function EnrollmentsPage() {
     }
   }
 
-  if (loading) return <p className="text-gray-600">Bezig met laden...</p>;
-  if (error) return <p className="text-red-600">Er ging iets mis: {error}</p>;
+  if (loading) return <p className="text-stone-500">Bezig met laden...</p>;
+  if (error) {
+    return (
+      <p className="bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-2xl text-sm">
+        Er ging iets mis: {error}
+      </p>
+    );
+  }
 
   return (
-    <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-semibold text-gray-800">
-          Alle inschrijvingen
-        </h2>
-        <p className="text-sm text-gray-600">
+    <section className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Alle inschrijvingen
+          </h2>
+          <p className="text-sm text-stone-500 mt-0.5">
+            Overzicht van alle deelnemers per cursus.
+          </p>
+        </div>
+        <span className="inline-flex items-center bg-teal-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-xs">
           {enrollments.length}{" "}
           {enrollments.length === 1 ? "inschrijving" : "inschrijvingen"}
-        </p>
+        </span>
       </div>
 
-      {actionError && <p className="text-red-600">{actionError}</p>}
+      {actionError && (
+        <p className="bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-sm">
+          {actionError}
+        </p>
+      )}
 
       <EnrollmentList
         enrollments={enrollments}

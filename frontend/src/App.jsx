@@ -14,9 +14,9 @@ import NotFoundPage from "./NotFoundPage";
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-academy-canvas text-stone-900 antialiased flex flex-col">
       <Header />
-      <main className="max-w-4xl w-full mx-auto p-6 flex-1">
+      <main className="max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 flex-1">
         <Routes>
           <Route path="/" element={<CourseListPage />} />
           <Route

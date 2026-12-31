@@ -2,7 +2,11 @@ import EnrollmentCard from "./EnrollmentCard";
 
 function EnrollmentList({ enrollments, onRemove }) {
   if (enrollments.length === 0) {
-    return <p className="text-gray-600">Nog geen inschrijvingen.</p>;
+    return (
+      <p className="bg-white border border-dashed border-stone-300 rounded-3xl p-8 text-center text-stone-500 text-sm">
+        Nog geen inschrijvingen.
+      </p>
+    );
   }
 
   return (

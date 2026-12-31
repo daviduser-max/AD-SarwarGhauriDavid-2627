@@ -1,15 +1,22 @@
 function LevelBadge({ level }) {
-  let colorClass = "bg-blue-100 text-blue-800";
+  let colorClass = "bg-white/90 text-teal-800 ring-1 ring-teal-300/70";
+  let dotClass = "bg-teal-500";
   if (level === "Beginner") {
-    colorClass = "bg-green-100 text-green-800";
+    colorClass = "bg-white/90 text-emerald-800 ring-1 ring-emerald-300/70";
+    dotClass = "bg-emerald-500";
   } else if (level === "Intermediate") {
-    colorClass = "bg-yellow-100 text-yellow-800";
+    colorClass = "bg-white/90 text-orange-800 ring-1 ring-orange-300/70";
+    dotClass = "bg-orange-500";
   } else if (level === "Advanced") {
-    colorClass = "bg-purple-100 text-purple-800";
+    colorClass = "bg-white/90 text-rose-800 ring-1 ring-rose-300/70";
+    dotClass = "bg-rose-500";
   }
 
   return (
-    <span className={`text-xs font-semibold px-2.5 py-1 rounded ${colorClass}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ${colorClass}`}
+    >
+      <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
       {level}
     </span>
   );
