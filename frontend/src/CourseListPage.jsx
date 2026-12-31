@@ -9,6 +9,7 @@ function CourseListPage() {
   const [error, setError] = useState(null);
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("default");
 
   useEffect(() => {
     async function loadCourses() {
@@ -38,6 +39,19 @@ function CourseListPage() {
     return true;
   });
 
+  const sortedCourses = [...visibleCourses].sort((a, b) => {
+    if (sortBy === "startDate-asc") {
+      return a.startDate.localeCompare(b.startDate);
+    }
+    if (sortBy === "startDate-desc") {
+      return b.startDate.localeCompare(a.startDate);
+    }
+    if (sortBy === "name-asc") {
+      return a.name.localeCompare(b.name);
+    }
+    return 0;
+  });
+
   if (loading) return <p className="text-gray-600">Bezig met laden...</p>;
   if (error) return <p className="text-red-600">Er ging iets mis: {error}</p>;
 
@@ -53,20 +67,33 @@ function CourseListPage() {
         </p>
       </div>
 
-      <input
-        type="text"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Zoek op cursusnaam..."
-        className="border rounded p-2 w-full max-w-sm bg-white"
-      />
+      <div className="flex flex-wrap gap-3 items-center">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Zoek op cursusnaam..."
+          className="border rounded p-2 w-full sm:max-w-sm bg-white"
+        />
+        <select
+          aria-label="Sorteer cursussen"
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="border rounded p-2 bg-white"
+        >
+          <option value="default">Standaard volgorde</option>
+          <option value="startDate-asc">Startdatum (oplopend)</option>
+          <option value="startDate-desc">Startdatum (aflopend)</option>
+          <option value="name-asc">Naam (A-Z)</option>
+        </select>
+      </div>
 
       <LevelFilter
         selectedLevel={selectedLevel}
         onSelectLevel={setSelectedLevel}
       />
 
-      <CourseList courses={visibleCourses} />
+      <CourseList courses={sortedCourses} />
     </section>
   );
 }
