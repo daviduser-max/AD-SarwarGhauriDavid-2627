@@ -76,6 +76,16 @@ export async function addEnrollment(courseId, participantName, token) {
     throw new Error("Deze cursus bestaat niet.");
   }
   if (response.status === 409) {
+    let title = "";
+    try {
+      const problem = await response.json();
+      title = problem.title ?? "";
+    } catch {
+      // Fallback if response body is not JSON
+    }
+    if (title.includes("already enrolled")) {
+      throw new Error("Deze deelnemer is al ingeschreven voor deze cursus.");
+    }
     throw new Error("Deze cursus is volzet.");
   }
   if (!response.ok) {

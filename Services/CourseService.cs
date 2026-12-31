@@ -85,6 +85,13 @@ public class CourseService : ICourseService
             return EnrollmentResult.CourseNotFound();
         }
 
+        // Extra business rule from Capstone: prevent duplicate enrollment in the same course
+        var participantName = dto.ParticipantName.Trim();
+        if (course.Enrollments.Any(e => e.ParticipantName.Equals(participantName, StringComparison.OrdinalIgnoreCase)))
+        {
+            return EnrollmentResult.Duplicate();
+        }
+
         // Business rule from Les 5 & Capstone: prevent enrollment on full course
         if (course.Enrollments.Count >= course.Capacity)
         {
@@ -92,6 +99,7 @@ public class CourseService : ICourseService
         }
 
         var enrollment = dto.ToEntity(courseId);
+        enrollment.ParticipantName = participantName;
         await _repository.AddEnrollmentAsync(enrollment);
         return EnrollmentResult.Ok(enrollment.ToDto());
     }

@@ -47,6 +47,15 @@ Authorization: Bearer {{token}}
   "participantName": "Nieuwe Deelnemer"
 }
 
-### 7. Inschrijving verwijderen MET Bearer token (204 No Content)
+### 7. Dubbele inschrijving voor bestaande deelnemer ("Anke Peeters") op cursus 1 -> 409 Conflict!
+POST {{host}}/courses/1/enrollments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "participantName": "Anke Peeters"
+}
+
+### 8. Inschrijving verwijderen MET Bearer token (204 No Content)
 DELETE {{host}}/courses/1/enrollments/1
 Authorization: Bearer {{token}}

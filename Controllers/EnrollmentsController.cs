@@ -36,6 +36,12 @@ public class EnrollmentsController : ControllerBase
         {
             return NotFound();
         }
+        if (result.Status == EnrollmentStatus.AlreadyEnrolled)
+        {
+            return Problem(
+                title: "This participant is already enrolled in this course.",
+                statusCode: StatusCodes.Status409Conflict);
+        }
         if (result.Status == EnrollmentStatus.CourseFull)
         {
             return Problem(

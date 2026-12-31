@@ -4,7 +4,8 @@ public enum EnrollmentStatus
 {
     Success,
     NotFound,
-    CourseFull
+    CourseFull,
+    AlreadyEnrolled
 }
 
 public class EnrollmentResult
@@ -20,4 +21,7 @@ public class EnrollmentResult
 
     public static EnrollmentResult Full() =>
         new() { Status = EnrollmentStatus.CourseFull };
+
+    public static EnrollmentResult Duplicate() =>
+        new() { Status = EnrollmentStatus.AlreadyEnrolled };
 }
