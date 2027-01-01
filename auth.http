@@ -37,6 +37,9 @@ Content-Type: application/json
   "password": "geheim123"
 }
 
+### Bewaar token uit login response:
+@token = {{login.response.body.token}}
+
 ### 5. Open endpoint: Cursussen bekijken zonder token (200 OK)
 GET {{host}}/courses
 Accept: application/json
@@ -46,20 +49,19 @@ POST {{host}}/courses
 Content-Type: application/json
 
 {
-  "name": "Cloud & DevOps",
+  "name": "Docker in de praktijk",
   "capacity": 10,
   "startDate": "2026-12-01T09:00:00Z",
   "level": "Advanced"
 }
 
 ### 7. Beveiligd endpoint: Cursus toevoegen MET Bearer token (201 Created)
-# Kopieer het token uit stap 4 en vervang JOUW_TOKEN_HIER (of gebruik {{login.response.body.token}} in REST Client)
 POST {{host}}/courses
 Content-Type: application/json
-Authorization: Bearer JOUW_TOKEN_HIER
+Authorization: Bearer {{token}}
 
 {
-  "name": "Cloud & DevOps",
+  "name": "Docker in de praktijk",
   "capacity": 10,
   "startDate": "2026-12-01T09:00:00Z",
   "level": "Advanced"

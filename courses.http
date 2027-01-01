@@ -1,12 +1,61 @@
 @host = http://localhost:5191
 
-### 1. GET alle cursussen (200 OK)
+### 1. Inloggen om JWT-token te verkrijgen
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123!"
+}
+
+### Bewaar token uit login response:
+@token = {{login.response.body.token}}
+
+### 2. GET alle cursussen (Publiek, 200 OK — inclusief enrollmentCount)
 GET {{host}}/courses
 Accept: application/json
 
-### 2. POST een geldige cursus (201 Created)
+### 3. GET cursus op ID (Publiek, 200 OK)
+GET {{host}}/courses/1
+Accept: application/json
+
+### 4. GET onbestaande cursus (404 Not Found)
+GET {{host}}/courses/999
+Accept: application/json
+
+### 5. POST cursus ZONDER token (401 Unauthorized)
 POST {{host}}/courses
 Content-Type: application/json
+
+{
+  "name": "Python voor data-analyse",
+  "capacity": 15,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Beginner"
+}
+
+### 6. POST een geldige nieuwe cursus MET Bearer token (201 Created)
+# @name createdCourse
+POST {{host}}/courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Python voor data-analyse",
+  "capacity": 15,
+  "startDate": "2026-12-01T09:00:00Z",
+  "level": "Beginner"
+}
+
+### Bewaar ID van nieuw aangemaakte cursus:
+@newCourseId = {{createdCourse.response.body.id}}
+
+### 7. POST cursus met bestaande naam (409 Conflict)
+POST {{host}}/courses
+Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "C# voor beginners",
@@ -15,9 +64,10 @@ Content-Type: application/json
   "level": "Beginner"
 }
 
-### 3. POST ongeldige cursus - lege naam, capaciteit 0, verkeerd niveau (400 Bad Request)
+### 8. POST ongeldige cursus - lege naam, capaciteit 0, verkeerd niveau (400 Bad Request)
 POST {{host}}/courses
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "",
@@ -26,28 +76,22 @@ Content-Type: application/json
   "level": "Expert"
 }
 
-### 4. GET cursus op ID (200 OK)
-GET {{host}}/courses/1
-Accept: application/json
-
-### 5. GET onbestaande cursus (404 Not Found)
-GET {{host}}/courses/999
-Accept: application/json
-
-### 6. PUT cursus bijwerken (204 No Content)
-PUT {{host}}/courses/1
+### 9. PUT cursus bijwerken MET Bearer token (204 No Content)
+PUT {{host}}/courses/{{newCourseId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "name": "C# voor gevorderden",
+  "name": "Python voor gevorderden",
   "capacity": 20,
   "startDate": "2026-12-15T09:00:00Z",
   "level": "Advanced"
 }
 
-### 7. DELETE cursus (204 No Content)
-DELETE {{host}}/courses/1
+### 10. DELETE aangemaakte cursus MET Bearer token (204 No Content)
+DELETE {{host}}/courses/{{newCourseId}}
+Authorization: Bearer {{token}}
 
-### 8. GET verwijderde cursus ter controle (404 Not Found)
-GET {{host}}/courses/1
+### 11. GET verwijderde cursus ter controle (404 Not Found)
+GET {{host}}/courses/{{newCourseId}}
 Accept: application/json
