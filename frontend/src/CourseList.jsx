@@ -19,6 +19,7 @@ function CourseList({ courses }) {
           level={course.level}
           startDate={course.startDate}
           capacity={course.capacity}
+          enrollmentCount={course.enrollmentCount}
         />
       ))}
     </div>

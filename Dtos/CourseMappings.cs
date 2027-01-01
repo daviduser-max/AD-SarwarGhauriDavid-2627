@@ -11,6 +11,7 @@ public static class CourseMappings
             Id = course.Id,
             Name = course.Name,
             Capacity = course.Capacity,
+            EnrollmentCount = course.Enrollments.Count,
             StartDate = course.StartDate,
             Level = course.Level
         };

@@ -2,8 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router";
 import LevelBadge from "./LevelBadge";
 
-function CourseCard({ id, name, level, startDate, capacity }) {
+function CourseCard({
+  id,
+  name,
+  level,
+  startDate,
+  capacity,
+  enrollmentCount = 0,
+}) {
   const [saved, setSaved] = useState(false);
+
+  const availableSpots = capacity - enrollmentCount;
+  const isFull = availableSpots <= 0;
 
   let bannerClass = "from-teal-50 to-cyan-100/70 border-teal-200/60";
   if (level === "Beginner") {
@@ -26,7 +36,14 @@ function CourseCard({ id, name, level, startDate, capacity }) {
         <div
           className={`rounded-2xl p-4 mb-4 bg-gradient-to-br border ${bannerClass} flex items-center justify-between gap-3`}
         >
-          <LevelBadge level={level} />
+          <div className="flex flex-wrap items-center gap-2">
+            <LevelBadge level={level} />
+            {isFull && (
+              <span className="inline-flex items-center text-xs font-semibold bg-rose-600 text-white px-2.5 py-1 rounded-full">
+                Volzet
+              </span>
+            )}
+          </div>
           <button
             onClick={() => setSaved(!saved)}
             aria-label={saved ? "Verwijder uit bewaard" : "Bewaar cursus"}
@@ -96,7 +113,16 @@ function CourseCard({ id, name, level, startDate, capacity }) {
                 d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
               />
             </svg>
-            {capacity} plaatsen
+            {enrollmentCount} / {capacity} plaatsen
+          </span>
+          <span
+            className={`inline-flex items-center text-xs font-semibold px-2.5 py-1.5 rounded-lg ${
+              isFull
+                ? "bg-rose-50 text-rose-700"
+                : "bg-emerald-50 text-emerald-700"
+            }`}
+          >
+            {isFull ? "Volzet" : `${availableSpots} vrij`}
           </span>
           {saved && (
             <span className="inline-flex items-center text-xs font-semibold bg-orange-500 text-white px-2.5 py-1.5 rounded-lg">

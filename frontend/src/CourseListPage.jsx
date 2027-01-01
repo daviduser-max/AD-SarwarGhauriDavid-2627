@@ -13,6 +13,7 @@ function CourseListPage() {
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("default");
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
 
   useEffect(() => {
     async function loadCourses() {
@@ -31,6 +32,9 @@ function CourseListPage() {
 
   const visibleCourses = courses.filter((course) => {
     if (selectedLevel && course.level !== selectedLevel) {
+      return false;
+    }
+    if (onlyAvailable && course.enrollmentCount >= course.capacity) {
       return false;
     }
     if (
@@ -163,10 +167,21 @@ function CourseListPage() {
           </select>
         </div>
 
-        <LevelFilter
-          selectedLevel={selectedLevel}
-          onSelectLevel={setSelectedLevel}
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <LevelFilter
+            selectedLevel={selectedLevel}
+            onSelectLevel={setSelectedLevel}
+          />
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer select-none bg-stone-100 hover:bg-stone-200/80 px-3.5 py-2 sm:py-1.5 rounded-full transition">
+            <input
+              type="checkbox"
+              checked={onlyAvailable}
+              onChange={(e) => setOnlyAvailable(e.target.checked)}
+              className="accent-teal-700 w-3.5 h-3.5 cursor-pointer"
+            />
+            Alleen met vrije plaatsen
+          </label>
+        </div>
       </div>
 
       <CourseList courses={sortedCourses} />
